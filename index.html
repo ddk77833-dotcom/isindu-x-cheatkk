@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISINDU x OPTIMIZE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#00ff41',
+                        secondary: '#ff0040',
+                        card: 'rgba(20, 20, 20, 0.6)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-image: radial-gradient(circle at 20% 35%, rgba(0, 255, 65, 0.1) 0%, transparent 50%), 
+                              radial-gradient(circle at 75% 65%, rgba(255, 0, 64, 0.1) 0%, transparent 50%);
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.1); }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 255, 65, 0.5); border-radius: 4px; }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(0, 255, 65, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(0, 255, 65, 0.8), 0 0 30px rgba(0, 255, 65, 0.4); }
+            100% { box-shadow: 0 0 5px rgba(0, 255, 65, 0.5); }
+        }
+        .active-glow {
+            animation: glow 2s infinite;
+        }
+
+        @keyframes redGlow {
+            0% { box-shadow: 0 0 5px rgba(255, 0, 64, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(255, 0, 64, 0.8), 0 0 30px rgba(255, 0, 64, 0.4); }
+            100% { box-shadow: 0 0 5px rgba(255, 0, 64, 0.5); }
+        }
+        .premium-glow {
+            animation: redGlow 2s infinite;
+        }
+
+        @keyframes titleGlitchLoop {
+            0% { text-shadow: 2px 0 #ff0040, -2px 0 #00ff41; transform: translate(0); }
+            10% { text-shadow: -2px 0 #ff0040, 2px 0 #00ff41; transform: translate(-2px, 1px); }
+            20% { text-shadow: 2px 0 #ff0040, -2px 0 #00ff41; transform: translate(0); }
+            30% { text-shadow: 0 0 10px #00ff41; opacity: 1; transform: translate(0); }
+            40% { text-shadow: -1px 0 #ff0040, 1px 0 #00ff41; opacity: 0.8; transform: translate(1px, -1px); }
+            50% { text-shadow: 0 0 20px #00ff41, 0 0 40px #00ff41; opacity: 1; transform: translate(0); }
+            60% { text-shadow: 0 0 5px #00ff41; transform: translate(0); }
+            100% { text-shadow: 0 0 5px #00ff41; transform: translate(0); }
+        }
+        .title-loop {
+            display: inline-block;
+            animation: titleGlitchLoop 2.5s infinite;
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Card Container -->
+    <div class="w-full max-w-3xl border-2 border-primary/20 bg-card p-6 shadow-2xl shadow-primary/10 backdrop-blur-sm md:p-8 rounded-lg">
+        
+        <!-- Header -->
+        <div class="p-0 pb-6 text-center">
+            <h1 class="font-sans text-3xl font-bold tracking-tighter text-white md:text-5xl">
+                <span class="title-loop">ISINDU <span class="text-primary">x OPTIMIZE</span></span>
+            </h1>
+            <!-- Spider-Man Image -->
+            <img src="https://z-cdn-media.chatglm.cn/files/6be1a920-b9ce-45f7-834d-c2d6ff29146c.PNG?auth_key=1882330781-0735aa08665d41c4a84769a4c13c35cf-0-df01601e93f876c3a274b92bfad145d7" alt="Spider-Man" class="h-44 w-auto mx-auto mt-4 rounded-lg shadow-lg shadow-blue-500/30 object-cover">
+        </div>
+        
+        <!-- Content -->
+        <div class="p-0">
+            <!-- Separator -->
+            <div class="my-6 border-t border-gray-800"></div>
+            
+            <!-- Tools Grid Section -->
+            <div>
+                <h3 class="mb-4 text-center text-lg font-semibold text-white">Optimization Tools</h3>
+                <div class="grid grid-cols-2 gap-4 sm:grid-cols-3" id="toolsGrid">
+                    
+                    <!-- Tool 1: Optimize Tool (Selected by default) -->
+                    <div class="tool-card active-glow relative flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-primary bg-primary/10 p-4 transition-all duration-300 cursor-pointer" data-status="free" data-name="Optimize Tool">
+                        <i class="fas fa-rocket h-8 w-8 text-primary"></i>
+                        <span class="text-center text-sm font-medium text-white">Optimize Tool</span>
+                    </div>
+
+                    <!-- Tool 2: System Boost -->
+                    <div class="tool-card relative flex flex-col items-center justify-center gap-2 rounded-lg border border-gray-800 bg-white/5 p-4 transition-all duration-300 cursor-pointer hover:bg-white/10" data-status="free" data-name="System Boost">
+                        <div class="absolute -top-2 -left-2 bg-gray-700 text-white text-xs px-2 py-1 rounded-full">Release Soon!</div>
+                        <i class="fas fa-bolt h-8 w-8 text-primary"></i>
+                        <span class="text-center text-sm font-medium text-white">System Boost</span>
+                    </div>
+
+                    <!-- Tool 3: Lag Fix -->
+                    <div class="tool-card relative flex flex-col items-center justify-center gap-2 rounded-lg border border-gray-800 bg-white/5 p-4 transition-all duration-300 cursor-pointer hover:bg-white/10" data-status="free" data-name="Lag Fix">
+                        <div class="absolute -top-2 -left-2 bg-gray-700 text-white text-xs px-2 py-1 rounded-full">Release Soon!</div>
+                        <i class="fas fa-wifi h-8 w-8 text-primary"></i>
+                        <span class="text-center text-sm font-medium text-white">Lag Fix</span>
+                    </div>
+
+                    <!-- Tool 4: VIP Emulator -->
+                    <div class="tool-card premium-glow relative flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-secondary bg-secondary/10 p-4 transition-all duration-300 cursor-pointer" data-status="paid" data-name="VIP Emulator">
+                        <div class="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-2 py-1 rounded-full font-bold">Rs 850</div>
+                        <i class="fas fa-gem h-8 w-8 text-secondary"></i>
+                        <span class="text-center text-sm font-medium text-white">VIP Emulator</span>
+                        <div class="text-xs text-gray-400 text-center">Click to purchase</div>
+                    </div>
+
+                    <!-- Tool 5: Film -->
+                    <div class="tool-card relative flex flex-col items-center justify-center gap-2 rounded-lg border border-gray-800 bg-white/5 p-4 transition-all duration-300 cursor-pointer hover:bg-white/10" data-status="free" data-name="Film">
+                        <div class="absolute -top-2 -left-2 bg-green-600 text-white text-xs px-2 py-1 rounded-full font-bold">Free</div>
+                        <i class="fas fa-film h-8 w-8 text-primary"></i>
+                        <span class="text-center text-sm font-medium text-white">Film</span>
+                    </div>
+
+                </div>
+                
+                <!-- Dynamic Action Button -->
+                <div id="actionBtnContainer" class="hidden mt-6 transition-all duration-300">
+                    <a id="actionBtn" href="#" target="_blank" class="block w-full text-center font-bold py-3 px-4 rounded-md transition-colors">
+                        <span id="actionBtnText">Free</span>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Separator -->
+            <div class="my-6 border-t border-gray-800"></div>
+            
+            <!-- Footer / Social Links -->
+            <div class="flex flex-wrap justify-center items-center gap-4 sm:gap-6">
+                <a href="https://wa.me/94761816091" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-primary transition-colors">
+                    <i class="fab fa-whatsapp h-5 w-5"></i>
+                    Contact Me
+                </a>
+                <a href="#" class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-primary transition-colors">
+                    <i class="fab fa-youtube h-5 w-5"></i>
+                    My YouTube
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Simple JavaScript for UI interaction -->
+    <script>
+        const cards = document.querySelectorAll('.tool-card');
+        const actionBtnContainer = document.getElementById('actionBtnContainer');
+        const actionBtn = document.getElementById('actionBtn');
+        const actionBtnText = document.getElementById('actionBtnText');
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const status = card.getAttribute('data-status');
+                const name = card.getAttribute('data-name');
+                
+                // Remove active states from all cards
+                cards.forEach(c => {
+                    c.classList.remove('active-glow', 'premium-glow', 'border-primary', 'border-secondary', 'bg-primary/10', 'bg-secondary/10', 'border-2');
+                    c.classList.add('border', 'border-gray-800', 'bg-white/5');
+                    
+                    const icon = c.querySelector('i');
+                    if(icon.classList.contains('text-secondary')) {
+                        icon.classList.remove('text-secondary');
+                        icon.classList.add('text-primary');
+                    }
+                });
+
+                // Apply new active state and show button
+                card.classList.remove('border', 'border-gray-800', 'bg-white/5');
+                actionBtnContainer.classList.remove('hidden'); 
+                
+                if (status === 'paid') {
+                    card.classList.add('premium-glow', 'border-2', 'border-secondary', 'bg-secondary/10');
+                    card.querySelector('i').classList.remove('text-primary');
+                    card.querySelector('i').classList.add('text-secondary');
+                    
+                    actionBtnText.textContent = 'Buy Now for Rs 850';
+                    actionBtn.href = 'https://wa.me/94761816091?text=Hi%20ISINDU,%20I%20want%20to%20buy%20the%20VIP%20Emulator';
+                    actionBtn.className = 'block w-full text-center font-bold py-3 px-4 rounded-md transition-colors bg-secondary hover:bg-secondary/90 text-white';
+                } else {
+                    card.classList.add('active-glow', 'border-2', 'border-primary', 'bg-primary/10');
+                    
+                    actionBtnText.textContent = 'Free';
+                    
+                    // Add your Google Drive link specifically for the Optimize Tool
+                    if (name === 'Optimize Tool') {
+                        actionBtn.href = 'https://drive.google.com/file/d/1xVfyH68d7eDpSXdYtjWKUO-bxu5KbL__/view?usp=sharing';
+                    } else {
+                        actionBtn.href = '#'; // Other tools stay on the same page
+                    }
+                    
+                    actionBtn.className = 'block w-full text-center font-bold py-3 px-4 rounded-md transition-colors bg-primary hover:bg-primary/90 text-black';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
